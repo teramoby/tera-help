@@ -338,3 +338,19 @@ No Android/iOS/Mac app source, APK, DMG, tracking, privacy promise, or TeraJourn
 - Accurate independent references to the existing provider, comparison, and platform pages remain a plausible off-site discovery hypothesis. Pursue only genuine placements; do not create another broad keyword page from single search samples.
 - GitHub Pages again warned that some official actions target deprecated Node.js 20 while being forced onto Node.js 24. Deployment succeeded; continue monitoring upstream releases.
 - The artifact-discovery race is resolved in the observed run after separating the jobs, but one passing run does not prove it can never recur; watch subsequent deployments.
+
+## 2026-12-04
+
+### Baseline and checks
+
+- Repository: `main` and `origin/main` both at `0f22c29` with a clean worktree before this run. APK and DMG SHA-256 values still matched the November 24 baseline; no application or binary was changed.
+- Live HTTPS homepage, `robots.txt`, and `sitemap.xml` returned 200; HTTP redirected to HTTPS with 301; a fabricated path returned 404. All 28 sitemap URLs returned direct 200s with exact self-canonicals, reciprocal `en` / `zh-CN` / `x-default` alternates, and 26 parseable JSON-LD blocks. All 46 normalized same-origin references returned 2xx. All 28 pages passed 320/390 px horizontal-overflow checks (56 checks).
+- External link check: ten actual destinations returned 200; xAI Console returned 403 to an automated fetch, as in November. The US App Store listing still redirected a China-region request to the mainland storefront. Apple's official lookup returned one free US listing for version 2.0.0 with iOS 17.0 minimum, and zero mainland China results, matching the site's regional caveat and compatibility copy.
+- Performance: no reliable fresh Lighthouse score was obtained because the local CLI install stalled and Google's unauthenticated PageSpeed Insights endpoint returned HTTP 429. Direct origin fetches of the homepage downloaded 27,483 bytes with observed TTFB 0.69–1.99 s and total time 1.10–2.29 s over three runs; the Chinese download page downloaded 12,294 bytes with TTFB 1.00–1.53 s over three runs. These network samples are not mobile Core Web Vitals and should not be compared directly with November's Lighthouse scores. The 56 browser viewport checks found no mobile overflow.
+- Public-search sample at approximately 21:17 China Standard Time: `tt by teramoby` returned a direct site FAQ; `万能模型客户端` returned the Chinese homepage; `多模型 AI 客户端` returned the Chinese homepage and FAQ. The sampled unscoped `ChatGPT Claude Gemini DeepSeek 客户端` results showed no direct tt page, while a scoped site query surfaced the homepage and FAQ. A bare `site:` query and more specific scoped queries again disagreed. Extracted snippets lagged live content, including the corrected API-cost wording. These are search-result observations, not rankings, traffic, or comprehensive index coverage.
+
+### Decision, regression, and next hypothesis
+
+- No evidence-backed page or conversion change was identified. Homepage download entry points, BYOK pricing caveat, and platform guidance remained factually consistent with official sources. Do not make a speculative keyword, design, or copy edit based on this one search sample. This monitoring record is the only repository change.
+- `node scripts/validate-seo.mjs` passed all 28 localized pages. No HTML, JSON-LD, sitemap, stylesheet, TeraJournal, APK, DMG, tracking, or privacy copy was edited. Production deployment of this log-only commit will be checked separately.
+- Search Console data remains the key missing evidence for Google-selected canonicals, query impressions/clicks, and recrawl of stale snippets. If available in a future run, use it to prioritize real query gaps and qualified download paths; otherwise maintain technical health and avoid unmeasured conversion claims. Reattempt a browser-based mobile performance audit when the tooling is available.
